@@ -3,7 +3,7 @@
 Web untuk sheet **Timeline Produksi 2026 - Ringkas (Job Load & Work Load)**. Cara kerjanya sama seperti StokPas:
 halaman `index.html` ada di GitHub Pages, sedangkan `apps-script/Code.gs` membaca dan menulis sheet.
 
-Alamat web: **https://spvgudangptkpi-blip.github.io/timelineproduksi/**
+Alamat web: **https://operationkpi.github.io/timelineproduksi/**
 
 Menu: Input mingguan (permintaan, stok, kehadiran staff), Ringkasan, Timeline line (per hari), Staff.
 Web hanya menulis ke sel input: Input Permintaan C3, B6:B45, E6:K45; Input Stok B6:B40, E6:F40, H6:H40;
@@ -24,9 +24,11 @@ Data Master V2 kolom AJ (hadir); Line Produksi New Q34:X53 (revisi staff). Sel r
 5. **Deploy > New deployment > Select type: Web app**. Execute as: **Me**, Who has access: **Anyone**. Klik **Deploy**.
 6. Salin **Web app URL** (berakhiran `/exec`).
 
-Client ID StokPas sudah mengizinkan alamat `https://spvgudangptkpi-blip.github.io`, jadi tidak perlu membuat Client ID baru.
-Kalau login ditolak dengan pesan "origin", buka Google Cloud Console > Credentials, dan pastikan
-`https://spvgudangptkpi-blip.github.io` ada di Authorized JavaScript origins.
+Repo ini ada di organisasi `operationkpi`, jadi alamat webnya `https://operationkpi.github.io`. Alamat itu WAJIB ditambahkan ke Client ID (lihat langkah 2b), karena Client ID StokPas baru mengizinkan `https://spvgudangptkpi-blip.github.io`.
+### 2b. Izinkan alamat web di Client ID
+1. Buka https://console.cloud.google.com/apis/credentials dengan akun yang membuat Client ID StokPas.
+2. Klik Client ID web StokPas. Di **Authorized JavaScript origins** klik **Add URI**, isi `https://operationkpi.github.io` (tanpa garis miring di akhir), lalu **Save**.
+3. Tunggu 5 menit sampai beberapa jam sampai berlaku. Kalau login masih ditolak dengan pesan "origin", tunggu sebentar lagi.
 
 ## 3. Isi API_URL
 Di `index.html`, cari `API_URL` di bagian atas script, lalu tempel Web app URL tadi

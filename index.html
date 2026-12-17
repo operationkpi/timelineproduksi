@@ -254,7 +254,7 @@ const $=id=>document.getElementById(id);
 const S={perm:[],permHead:[],stok:[],staff:[],days:[],fg:[],rm:[],ring:[],line:[],util:[],rev:[],kegList:[],day:"",sf:"Semua",nP:0,nS:0,nR:0};
 let busy=false;
 /* ---------- server + login Google (sama seperti StokPas) ---------- */
-const API_URL="PASTE_API_URL_DI_SINI";   // https://script.google.com/macros/s/.../exec
+const API_URL="https://script.google.com/macros/s/AKfycbyrTSGvXGw5PhhtLOi-mLLW3IMtusihK0MRKVfD6PQeh1YLMhK_gdFg_EwNwVi6kbhsnQ/exec";   // https://script.google.com/macros/s/.../exec
 const CLIENT_ID="504185838603-hnatj6j8iaqldfai0uv8p1l3jgrs5v6l.apps.googleusercontent.com";
 let idTok="",tokExp=0,tokWait=[],gisInit=false;
 function jwtPart(t){try{const p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(escape(atob(p))));}catch(e){return {};}}

@@ -1,4 +1,4 @@
-# Timeline Produksi Ringkas (web)
+# Target.in: Timeline Produksi (web)
 
 Web untuk sheet **Timeline Produksi 2026 - Ringkas (Job Load & Work Load)**. Cara kerjanya sama seperti StokPas:
 halaman `index.html` ada di GitHub Pages, sedangkan `apps-script/Code.gs` membaca dan menulis sheet.

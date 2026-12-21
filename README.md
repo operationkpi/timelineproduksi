@@ -13,6 +13,7 @@ Data Master V2 kolom AJ (hadir); Line Produksi New Q34:X53 (revisi staff). Sel r
 1. Tambah tab bernama `Users`.
 2. Isi `Email` di A1, lalu satu email Google per baris mulai A2 untuk orang yang boleh memakai web.
 3. Pemilik Apps Script selalu boleh masuk walau tidak ada di daftar.
+4. Isi `*` di A2 supaya semua email Google boleh masuk, atau `@kelolapanganid.com` untuk semua email domain itu.
 
 ## 2. Pasang Apps Script (satu kali)
 1. Buka sheet Timeline Ringkas dengan akun pemilik, lalu **Extensions > Apps Script**.

@@ -121,7 +121,7 @@ function verifyToken_(tok) {
   cache.put(key, email, Math.min(exp - now - 30, 3000));
   return email;
 }
-// Tab Users: A Email (judul di baris 1). Disimpan sementara 5 menit.
+// Tab Users: A Email (judul di baris 1). Isi * untuk semua email, atau @domain.com. Disimpan sementara 5 menit.
 function isAllowed_(email) {
   email = String(email || '').toLowerCase();
   if (!email) return false;
@@ -134,7 +134,9 @@ function isAllowed_(email) {
     list = n > 0 ? sh.getRange(2, 1, n, 1).getValues().map(r => String(r[0]).trim().toLowerCase()).filter(String).join('\n') : '';
     cache.put('users', list, 300);
   }
-  return list.split('\n').indexOf(email) >= 0;
+  // Baris berisi * = semua email boleh; @domain.com = semua email domain itu.
+  const dom = email.slice(email.indexOf('@'));
+  return list.split('\n').some(x => x === email || x === '*' || (x.charAt(0) === '@' && x === dom));
 }
 
 // Jalankan sekali dari editor Apps Script (pilih testSetup, klik Run, izinkan semua).

@@ -80,10 +80,50 @@ function setRanges(list) {
 }
 
 // =====================================================================
+// Laporan mingguan & bulanan: total raw material dan finish good per tanggal. Hanya membaca.
+// Tab "Input Produksi" = salinan otomatis (IMPORTRANGE) sheet DAILY REPORT: kolom A tanggal, E jenis, K kg.
+// Bulan yang tidak ada di sana (Oktober 2026) diambil dari tab "Report Harian" (tanggal, raw, finish good).
+// =====================================================================
+function kg_(v) {
+  if (typeof v === 'number') return v;
+  const n = Number(String(v || '').trim().replace(/\./g, '').replace(',', '.'));
+  return isFinite(n) ? n : 0;
+}
+function tgl_(v, tz) {
+  if (v instanceof Date) return Utilities.formatDate(v, tz, 'yyyy-MM-dd');
+  if (typeof v === 'number') return v > 40000 ? new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0, 10) : '';
+  const m = String(v || '').trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  return m ? m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '';
+}
+// Hasil: [["2026-01-01", raw kg, finish good kg], ...] urut tanggal.
+function getLaporan() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('laporan');
+  if (hit) return JSON.parse(hit);
+  const ss = SpreadsheetApp.getActive(), tz = ss.getSpreadsheetTimeZone(), hari = {}, bulan = {};
+  const inp = ss.getSheetByName('Input Produksi');
+  if (!inp || inp.getLastRow() < 2) throw new Error('Tab Input Produksi kosong atau tidak ada.');
+  inp.getRange(2, 1, inp.getLastRow() - 1, 11).getValues().forEach(r => {
+    const t = tgl_(r[0], tz); if (!t) return;
+    const h = hari[t] = hari[t] || [0, 0]; bulan[t.slice(0, 7)] = true;
+    if (r[4] === 'Raw Material') h[0] += kg_(r[10]); else if (r[4] === 'Finish Good') h[1] += kg_(r[10]);
+  });
+  const rep = ss.getSheetByName('Report Harian');
+  if (rep && rep.getLastRow() > 1) rep.getRange(2, 1, rep.getLastRow() - 1, 3).getValues().forEach(r => {
+    const t = tgl_(r[0], tz); if (!t || bulan[t.slice(0, 7)]) return;
+    const h = hari[t] = hari[t] || [0, 0]; h[0] += kg_(r[1]); h[1] += kg_(r[2]);
+  });
+  const out = Object.keys(hari).sort().filter(t => hari[t][0] || hari[t][1])
+    .map(t => [t, Math.round(hari[t][0] * 100) / 100, Math.round(hari[t][1] * 100) / 100]);
+  if (!out.length) throw new Error('Data DAILY REPORT belum terbaca.');
+  try { cache.put('laporan', JSON.stringify(out), 300); } catch (e) {}
+  return out;
+}
+
+// =====================================================================
 // JSON API (sama seperti StokPas): token login Google dicek ke Google, email harus ada di tab Users.
 // Script property OAUTH_CLIENT_ID = Client ID OAuth Web (boleh sama dengan StokPas).
 // =====================================================================
-const API_FNS = { getRanges: getRanges, setRanges: setRanges };
+const API_FNS = { getRanges: getRanges, setRanges: setRanges, getLaporan: getLaporan };
 
 function doPost(e) {
   let body;
@@ -149,6 +189,7 @@ function testSetup() {
     out.push('Cek login Google: OK (HTTP ' + r.getResponseCode() + ')');
   } catch (e) { out.push('Cek login Google: GAGAL ' + e.message); }
   try { getRanges(READ_OK); out.push('Baca sheet: OK'); } catch (e) { out.push('Baca sheet: GAGAL ' + e.message); }
+  try { out.push('Laporan DAILY REPORT: OK, ' + getLaporan().length + ' hari'); } catch (e) { out.push('Laporan DAILY REPORT: GAGAL ' + e.message); }
   const sh = SpreadsheetApp.getActive().getSheetByName('Users');
   out.push('Tab Users: ' + (sh ? Math.max(sh.getLastRow() - 1, 0) + ' email' : 'TIDAK ADA (hanya pemilik yang bisa login)'));
   out.push('Pemilik: ' + Session.getEffectiveUser().getEmail());

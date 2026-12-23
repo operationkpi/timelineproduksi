@@ -5,9 +5,12 @@ halaman `index.html` ada di GitHub Pages, sedangkan `apps-script/Code.gs` membac
 
 Alamat web: **https://operationkpi.github.io/timelineproduksi/**
 
-Menu: Input mingguan (permintaan, stok, kehadiran staff), Ringkasan, Timeline line (per hari), Staff.
+Menu: Laporan (mingguan dan bulanan, dengan grafik line), Input mingguan (permintaan, stok, kehadiran staff), Ringkasan, Timeline line (per hari), Staff.
 Web hanya menulis ke sel input: Input Permintaan C3, B6:B45, E6:K45; Input Stok B6:B40, E6:F40, H6:H40;
 Data Master V2 kolom AJ (hadir); Line Produksi New Q34:X53 (revisi staff). Sel rumus tidak pernah diubah.
+
+Menu Laporan membaca tab **Input Produksi** (salinan otomatis sheet DAILY REPORT) dan tab **Report Harian** untuk bulan yang tidak ada di sana.
+Minggu laporan = Sabtu sampai Jumat (`MULAI_MINGGU` di `index.html`).
 
 ## 1. Tab Users (di sheet Timeline Ringkas)
 1. Tambah tab bernama `Users`.
